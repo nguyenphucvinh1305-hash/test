@@ -27,7 +27,9 @@ p b{display:inline-block;width:1.4em}
   #passage,#qs{display:none;border:0}
   body[data-tab=p] #passage,body[data-tab=q] #qs{display:block}
 }
+#text{touch-action:none}
 </style>
+  
 </head>
 <body data-tab="p">
 <nav><button data-t="p">Passage</button><button data-t="q">Questions</button></nav>
@@ -84,14 +86,24 @@ PARAS.forEach(function (para) {
   box.appendChild(p);
 });
 
+let startId = null;
+
+function paintRange(endId) {
+  const lo = Math.min(startId, endId), hi = Math.max(startId, endId);
+  for (let i = lo; i <= hi; i++) {
+    spans[i].classList.toggle("h", dragTarget);
+    saved[i] = dragTarget;
+  }
+}
+
 box.addEventListener("pointerdown", function (e) {
   const sp = e.target.closest(".s");
   if (!sp) return;
   dragging = true;
   moved = false;
+  startId = Number(sp.dataset.id);
   dragTarget = !sp.classList.contains("h");
-  sp.classList.toggle("h", dragTarget);
-  saved[sp.dataset.id] = dragTarget;
+  paintRange(startId);
   box.setPointerCapture(e.pointerId);
 });
 
@@ -101,8 +113,7 @@ box.addEventListener("pointermove", function (e) {
   const el = document.elementFromPoint(e.clientX, e.clientY);
   const sp = el && el.closest(".s");
   if (!sp) return;
-  sp.classList.toggle("h", dragTarget);
-  saved[sp.dataset.id] = dragTarget;
+  paintRange(Number(sp.dataset.id));
 });
 
 function endDrag() {
