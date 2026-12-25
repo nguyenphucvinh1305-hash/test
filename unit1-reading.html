@@ -27,7 +27,7 @@ p b{display:inline-block;width:1.4em}
   #passage,#qs{display:none;border:0}
   body[data-tab=p] #passage,body[data-tab=q] #qs{display:block}
 }
-#text{touch-action:pan-y}
+#text{touch-action:none}
 </style>
   
 </head>
@@ -86,7 +86,7 @@ PARAS.forEach(function (para) {
   box.appendChild(p);
 });
 
-let startId = null, startX = 0, startY = 0, holdTimer = null, armed = false;
+let startId = null;
 
 function paintRange(endId) {
   const lo = Math.min(startId, endId), hi = Math.max(startId, endId);
@@ -96,57 +96,29 @@ function paintRange(endId) {
   }
 }
 
-function beginDrag(sp, pointerId) {
-  armed = true;
-  dragging = true;
-  moved = true;
-  dragTarget = !sp.classList.contains("h");
-  paintRange(startId);
-  box.setPointerCapture(pointerId);
-}
-
 box.addEventListener("pointerdown", function (e) {
   const sp = e.target.closest(".s");
   if (!sp) return;
-  clearTimeout(holdTimer);
-  armed = false;
+  dragging = true;
   moved = false;
   startId = Number(sp.dataset.id);
-  startX = e.clientX;
-  startY = e.clientY;
-
-  if (e.pointerType !== "touch") {
-    beginDrag(sp, e.pointerId);
-    return;
-  }
-  holdTimer = setTimeout(function () {
-    beginDrag(sp, e.pointerId);
-  }, 280);
+  dragTarget = !sp.classList.contains("h");
+  sp.classList.toggle("h", dragTarget);
+  saved[sp.dataset.id] = dragTarget;
+  paintRange(startId);
+  box.setPointerCapture(e.pointerId);
 });
 
-box.addEventListener("pointermove", function (e) {
-  if (!armed) {
-    if (holdTimer && Math.hypot(e.clientX - startX, e.clientY - startY) > 8) {
-      clearTimeout(holdTimer);
-      holdTimer = null;
-    }
-    return;
-  }
-  if (!dragging) return;
+@@ -101,29 +113,28 @@
   const el = document.elementFromPoint(e.clientX, e.clientY);
   const sp = el && el.closest(".s");
   if (!sp) return;
+  sp.classList.toggle("h", dragTarget);
+  saved[sp.dataset.id] = dragTarget;
   paintRange(Number(sp.dataset.id));
 });
 
-function cancelHold() {
-  clearTimeout(holdTimer);
-  holdTimer = null;
-  armed = false;
-}
-box.addEventListener("pointerup", cancelHold);
-box.addEventListener("pointercancel", cancelHold);
-
+  
 function endDrag() {
   if (!dragging) return;
   dragging = false;
