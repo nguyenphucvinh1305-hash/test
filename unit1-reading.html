@@ -21,11 +21,11 @@ p b{display:inline-block;width:1.4em}
 .s{cursor:pointer;border-radius:3px}
 .s.h{background:var(--hl)}
 @media (max-width:800px){
-  nav{display:none}
-  html,body{height:auto;overflow:visible}
-  main{display:block}
-  #passage,#qs{display:block;width:100%;height:auto;border:0;overflow:visible}
-  iframe{height:2400px}
+  nav{display:flex;border-bottom:1px solid var(--bd);background:var(--tab)}
+  nav button{flex:1;padding:14px 0;font:600 16px sans-serif;border:0;background:none;color:var(--fg);border-bottom:3px solid transparent}
+  body[data-tab=p] nav [data-t=p],body[data-tab=q] nav [data-t=q]{border-bottom-color:var(--on);color:var(--on)}
+  #passage,#qs{display:none;border:0}
+  body[data-tab=p] #passage,body[data-tab=q] #qs{display:block}
 }
 </style>
 </head>
