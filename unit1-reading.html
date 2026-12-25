@@ -27,6 +27,9 @@ p b{display:inline-block;width:1.4em}
   #passage,#qs{display:none;border:0}
   body[data-tab=p] #passage,body[data-tab=q] #qs{display:block}
 }
+  .clr-btn{margin:0 0 1em;padding:6px 12px;font:600 13px/1.2 sans-serif;color:var(--fg);background:var(--tab);border:1px solid var(--bd);border-radius:6px;cursor:pointer}
+.clr-btn:hover{border-color:var(--on);color:var(--on)}
+#text{touch-action:none}
 </style>
 </head>
 <body data-tab="p">
@@ -36,6 +39,7 @@ p b{display:inline-block;width:1.4em}
     <h1>The changing fortunes of Antarctic penguins</h1>
     <p class="sub">Robert Gates explains how climate change has started to affect the natural habitat of the Adélie penguin</p>
     <p class="hint">Tap a sentence to highlight it. Tap again to remove.</p>
+    <button id="clr-hl" type="button" class="clr-btn">Clear highlights</button>
     <div id="text"></div>
   </section>
   <section id="qs"></section>
@@ -83,14 +87,24 @@ PARAS.forEach(function (para) {
   box.appendChild(p);
 });
 
+let startId = null;
+
+function paintRange(endId) {
+  const lo = Math.min(startId, endId), hi = Math.max(startId, endId);
+  for (let i = lo; i <= hi; i++) {
+    spans[i].classList.toggle("h", dragTarget);
+    saved[i] = dragTarget;
+  }
+}
+
 box.addEventListener("pointerdown", function (e) {
   const sp = e.target.closest(".s");
   if (!sp) return;
   dragging = true;
   moved = false;
+  startId = Number(sp.dataset.id);
   dragTarget = !sp.classList.contains("h");
-  sp.classList.toggle("h", dragTarget);
-  saved[sp.dataset.id] = dragTarget;
+  paintRange(startId);
   box.setPointerCapture(e.pointerId);
 });
 
@@ -100,8 +114,7 @@ box.addEventListener("pointermove", function (e) {
   const el = document.elementFromPoint(e.clientX, e.clientY);
   const sp = el && el.closest(".s");
   if (!sp) return;
-  sp.classList.toggle("h", dragTarget);
-  saved[sp.dataset.id] = dragTarget;
+  paintRange(Number(sp.dataset.id));
 });
 
 function endDrag() {
