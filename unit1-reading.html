@@ -27,7 +27,8 @@ p b{display:inline-block;width:1.4em}
   #passage,#qs{display:none;border:0}
   body[data-tab=p] #passage,body[data-tab=q] #qs{display:block}
 }
-#text{touch-action:none}
+
+  #text{touch-action:none}
 </style>
   
 </head>
@@ -99,24 +100,40 @@ function paintRange(endId) {
 box.addEventListener("pointerdown", function (e) {
   const sp = e.target.closest(".s");
   if (!sp) return;
+  const id = Number(sp.dataset.id);
+
+  if (e.pointerType === "touch") {
+    const next = !sp.classList.contains("h");
+    sp.classList.toggle("h", next);
+    saved[id] = next;
+    saveHL();
+    return;
+  }
+
   dragging = true;
   moved = false;
-  startId = Number(sp.dataset.id);
+  startId = id;
   dragTarget = !sp.classList.contains("h");
-  sp.classList.toggle("h", dragTarget);
-  saved[sp.dataset.id] = dragTarget;
   paintRange(startId);
   box.setPointerCapture(e.pointerId);
 });
 
-@@ -101,29 +113,28 @@
+box.addEventListener("pointermove", function (e) {
+  if (!dragging || e.pointerType === "touch") return;
+  moved = true;
   const el = document.elementFromPoint(e.clientX, e.clientY);
   const sp = el && el.closest(".s");
   if (!sp) return;
-  sp.classList.toggle("h", dragTarget);
-  saved[sp.dataset.id] = dragTarget;
   paintRange(Number(sp.dataset.id));
 });
+
+function endDrag() {
+  if (!dragging) return;
+  dragging = false;
+  saveHL();
+}
+box.addEventListener("pointerup", endDrag);
+box.addEventListener("pointercancel", endDrag);
 
   
 function endDrag() {
