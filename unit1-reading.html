@@ -55,26 +55,72 @@ const PARAS = [
 ];
 
 // Highlights are saved only in this student's own browser.
+// Word-level highlights (tap a word, or drag across words) saved in this browser.
+const HL_KEY = "u1reading-hl-w";
 let saved = {};
-try { saved = JSON.parse(localStorage.getItem("u1reading-hl") || "{}"); } catch (e) {}
+try { saved = JSON.parse(localStorage.getItem(HL_KEY) || "{}"); } catch (e) {}
+
 const box = document.getElementById("text");
-let n = 0;
+const spans = [];
+let n = 0, dragging = false, dragTarget = true, moved = false;
+
+function saveHL() {
+  try { localStorage.setItem(HL_KEY, JSON.stringify(saved)); } catch (e) {}
+}
+
 PARAS.forEach(function (para) {
   const p = document.createElement("p");
   p.innerHTML = "<b>" + para[0] + "</b>";
-  (para[1].match(/[^.?!]+[.?!]+\s*/g) || [para[1]]).forEach(function (s) {
+  para[1].split(/(\s+)/).forEach(function (tok) {
+    if (!tok.trim()) { p.appendChild(document.createTextNode(tok)); return; }
     const id = n++, sp = document.createElement("span");
     sp.className = "s" + (saved[id] ? " h" : "");
-    sp.textContent = s;
-    sp.onclick = function () {
-      sp.classList.toggle("h");
-      saved[id] = sp.classList.contains("h");
-      try { localStorage.setItem("u1reading-hl", JSON.stringify(saved)); } catch (e) {}
-    };
+    sp.dataset.id = id;
+    sp.textContent = tok;
+    spans.push(sp);
     p.appendChild(sp);
   });
   box.appendChild(p);
 });
+
+box.addEventListener("pointerdown", function (e) {
+  const sp = e.target.closest(".s");
+  if (!sp) return;
+  dragging = true;
+  moved = false;
+  dragTarget = !sp.classList.contains("h");
+  sp.classList.toggle("h", dragTarget);
+  saved[sp.dataset.id] = dragTarget;
+  box.setPointerCapture(e.pointerId);
+});
+
+box.addEventListener("pointermove", function (e) {
+  if (!dragging) return;
+  moved = true;
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const sp = el && el.closest(".s");
+  if (!sp) return;
+  sp.classList.toggle("h", dragTarget);
+  saved[sp.dataset.id] = dragTarget;
+});
+
+function endDrag() {
+  if (!dragging) return;
+  dragging = false;
+  if (moved) saveHL();
+  else saveHL();
+}
+box.addEventListener("pointerup", endDrag);
+box.addEventListener("pointercancel", endDrag);
+
+const clrBtn = document.getElementById("clr-hl");
+if (clrBtn) {
+  clrBtn.onclick = function () {
+    saved = {};
+    spans.forEach(function (sp) { sp.classList.remove("h"); });
+    saveHL();
+  };
+}
 
 // Form on the right (or in the Questions tab on a phone)
 const qs = document.getElementById("qs");
