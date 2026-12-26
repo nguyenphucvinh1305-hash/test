@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2 Reading</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--hl:#fff1a0;--bd:#d6d6d6;--tab:#f2f2f2;--on:#1a56db}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1e;--fg:#ececec;--hl:#6b5a00;--bd:#444;--tab:#2a2a2c;--on:#6ea0ff}}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Georgia,serif}
+body{display:flex;flex-direction:column}
+nav{display:none}
+main{flex:1;display:flex;min-height:0}
+#passage{flex:1;overflow:auto;padding:12px 24px 40px;border-right:1px solid var(--bd)}
+#qs{flex:1;min-width:0;overflow:auto;padding:0 24px 40px}
+
+h1{font-size:1.3em;margin:.4em 0 0}
+.sub{font-style:italic;margin:.2em 0 .8em}
+.hint{font:13px sans-serif;opacity:.7;margin:0 0 1em}
+p b{display:inline-block;width:1.4em}
+.s{cursor:pointer;border-radius:3px}
+.s.h{background:var(--hl)}
+@media (max-width:800px){
+  nav{display:flex;border-bottom:1px solid var(--bd);background:var(--tab)}
+  nav button{flex:1;padding:14px 0;font:600 16px sans-serif;border:0;background:none;color:var(--fg);border-bottom:3px solid transparent}
+  body[data-tab=p] nav [data-t=p],body[data-tab=q] nav [data-t=q]{border-bottom-color:var(--on);color:var(--on)}
+  #passage,#qs{display:none;border:0}
+  body[data-tab=p] #passage,body[data-tab=q] #qs{display:block}
+}
+  .clr-btn{margin:0 0 1em;padding:6px 12px;font:600 13px/1.2 sans-serif;color:var(--fg);background:var(--tab);border:1px solid var(--bd);border-radius:6px;cursor:pointer}
+.clr-btn:hover{border-color:var(--on);color:var(--on)}
+
+#tabs{position:sticky;top:0;display:flex;gap:6px;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--bd)}
+#tabs button,.go{padding:8px 14px;font:600 14px sans-serif;color:var(--fg);background:var(--tab);border:1px solid var(--bd);border-radius:6px;cursor:pointer}
+#tabs button.on,.go{border-color:var(--on);color:var(--on)}
+.opt{display:flex;gap:8px;margin:.3em 0}.opt input{margin-top:.45em;flex:none}
+.q{margin:1.2em 0}select{max-width:100%;font:15px sans-serif;padding:6px}
+a{color:var(--on)}</style>
+</head>
+<body data-tab="p">
+<nav><button data-t="p">Passage</button><button data-t="q">Questions</button></nav>
+<main>
+<section id="passage">
+<h1>The history of chocolate</h1>
+<p class="sub">Why people first started eating chocolate and how it spread across the world</p>
+<p class="hint">Click a word, or drag across words, to highlight (text and questions). Click again to remove.</p>
+<button id="clr-hl" type="button" class="clr-btn">Clear highlights</button>
+<div id="text"></div>
+</section>
+<section id="qs"><div id="tabs"></div><div id="panes"></div></section>
+</main>
+<script>
+// ===== PASTE THE LINE FROM THE SCRIPT LOG OVER THIS ONE =====
+const FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSclgCJYOGWIjUwa9j0sBV9ug1jCDbrddRDlj2W7e6JRZ1RXEw/viewform","name":"1211998092","q":["1654512854","1467384736","171545988","708597795","965335576","785776608","266290119","176655451","1554356696","465559191","352154296","2086549557"]};
+// ==============================================================
+const PARAS = ["No one is certain which Mesoamerican* culture first farmed cacao trees. However, archaeologists think the Olmec people of southern Mexico were one of the earliest to create a drink using cacao beans. While the Olmecs left behind no written records, researchers have dug up pots from this ancient civilisation that date back to 1500 BC. After the pots were taken to a laboratory and analysed, it was discovered that they contained theobromine, a chemical found in cacao beans. A small team of archaeologists has also been looking at a site in the Mexican state of Chiapas. Here, they claim, is proof of another society making cacao drinks even earlier. Not everyone accepts their evidence, so it seems further investigation is necessary.", "Each fruit of the cacao tree is full of white flesh, and inside this are about 60 brown seeds, or beans. Some researchers theorise that early Mesoamerican cultures boiled the flesh for stews, before discovering that the seeds could also be used. This seems highly likely, as the flesh is sweet, but the seeds are incredibly bitter. It’s remarkable, in fact, that anyone would have thought to dry out the seeds and then roast them in the first place. Perhaps what happened is that someone was eating the fruit and spitting seeds into a fire. They might have then noticed that the burnt seeds were producing a rich smell, and decided to experiment, but we can never know for sure. More certain is the fact that the Olmecs turned the roasted beans into a thick paste to make their drink, and into this was added chilli and vanilla.", "Unlike the Olmecs, the Mayan people left behind paintings showing their use of cacao beans. From these pictures, we know that cacao beans and chocolate drinks had a special status in Mayan society, and were often used in marriage ceremonies and other rituals. Later, when the Aztecs ruled much of Mesoamerica, they wanted cacao beans for themselves, and would trade with the Mayans to get them. Although other crops were important at the time, they were nowhere near as valuable as cacao beans. This was partly because cacao trees could not survive in the dry highlands of central Mexico, the centre of Aztec civilisation. Unusually for plants, cacao trees depended on tiny swarms of flies for pollination, and these insects lived only in a humid climate.", "In Mayan society, we know that cacao beans were very valuable, perhaps so valuable that it may have been worth creating ‘fake beans’. Archaeologists have discovered beans made of clay in many Mesoamerican sites, and suspect that they were used by Mayans when they had to pay a form of tax to the Aztecs. But it wasn’t just their economic value that made them important in society. Like today, the Mayan people liked to prepare traditional dishes to share with friends and family. Extended families would have come together to collect cacao beans and slowly turn them into a rich drink, using the occasion to strengthen their social ties.", "In the 16th century, the Spanish arrived in Mexico and noticed the way in which cacao was central to the local diet. We still have records of the letters they sent home to Spain. Expedition leader Hernán Cortés wrote to King Carlos I of Spain about a strange drink called xocoatl, which he mistakenly believed the Aztecs, including their ruler, Montezuma, used for medicinal purposes. One of Cortés’s officers even claimed to have seen Montezuma drinking more than 50 cups of a chocolate drink per day, and thought he was doing this to improve his health. That number is no doubt inaccurate, but even if it were true, the officer missed the point. The Aztecs simply saw cacao as part of their diet and did not attribute any special qualities to it. Nevertheless, the Spanish were soon exporting cacao beans back to Spain and creating chocolate drinks for themselves, adding sugar and honey to sweeten them. The demand for cacao soon spread across the rest of Europe.", "Until 1828, it was only the wealthy that could afford these new chocolate drinks. It was in this year that Dutch chemist Coenraad Johannes van Houten invented the cocoa press, a machine that could squeeze the natural oils from roasted cacao beans. The beans were then crushed into powder, combined with alkaline salts, and sold as cheap blocks of cooking chocolate. Later, in 1847 the first edible chocolate was created by Fry and Sons in England. Unfortunately, its bitter taste was unpopular with consumers. In 1874, Swiss chocolate maker Daniel Peter finally realised that milk was perfect for improving the taste and texture of chocolate, and it has been a key ingredient ever since.", "* Mesoamerica A region stretching from Mexico to Costa Rica in which several advanced civilisations existed before the 1600s."];
+const P = [[8, "1. What are we told about research into the origins of cacao-based drinks?", ["A. Researchers have used written documents as evidence.", "B. Researchers have failed to agree about the findings.", "C. It was carried out in laboratories outside Mexico.", "D. No more research is needed."]], [8, "2. When the writer discusses the early use of cacao beans, he is surprised that", ["A. they were first eaten raw.", "B. people preferred the flesh to the seeds.", "C. people regarded them as something to throw away.", "D. anyone had the idea that they could be eaten."]], [8, "3. What problem did the Aztecs face in getting cacao beans?", ["A. The beans were destroyed by insect pests.", "B. The Mayans asked increasingly high prices for the beans.", "C. The local conditions were unsuitable for growing the cacao tree.", "D. The Mayans were unwilling to trade with them for religious reasons."]], [8, "4. Which of the following best summarises the writer’s argument in the fourth paragraph?", ["A. The Aztecs mainly appreciated cacao beans for their economic benefit.", "B. The sharing of food is not as important now as it used to be in earlier societies", "C. Cacao beans had a value which went beyond how much they were worth.", "D. The use of artificial cacao beans meant that real ones lost their value."]], [8, "5. The writer refers to the drinking of chocolate by the Aztec ruler Montezuma to show how", ["A. the Spanish misunderstood why Aztecs drank chocolate.", "B. the history of chocolate has not always been a peaceful one.", "C. the Aztecs pretended their chocolate drink had powerful qualities.", "D. people tend to make untrue claims about food and drink."]], [8, "6. What is the writer doing in the final paragraph?", ["A. Highlighting why modern chocolate is less healthy than its original form.", "B. Questioning whether modern chocolate is superior to older types.", "C. Outlining the steps that led to the kind of chocolate we have today.", "D. Explaining why rich people were prepared to pay more for chocolate."]], [8, "7. According to the writer, what led to chocolate becoming a successful mass product?", ["A. The price of manufacturing chocolate became cheaper.", "B. New machines were invented which made it easier to create chocolate.", "C. A lot of the fatty oils were taken out of cacao beans.", "D. The recipe was altered to reflect what consumers wanted."]], [9, "1. theobromine — After the pots were taken to a laboratory and analysed, it was discovered that they contained theobromine, a chemical found in cacao beans.", ["to take pollen from one plant, or part of a plant, to another so that new plant seeds can be produced", "a chemical that can be added to food to improve it in some way", "with a sharp, unpleasant taste", "something that exists in chocolate", "a set of fixed actions performed regularly, especially as part of a ceremony"]], [9, "2. rituals — From these pictures, we know that cacao beans and chocolate drinks had a special status in Mayan society, and were often used in marriage ceremonies and other rituals.", ["a chemical that can be added to food to improve it in some way", "with a sharp, unpleasant taste", "something that exists in chocolate", "a set of fixed actions performed regularly, especially as part of a ceremony", "to take pollen from one plant, or part of a plant, to another so that new plant seeds can be produced"]], [9, "3. pollination — Unusually for plants, cacao trees depended on tiny swarms of flies for pollination, and these insects lived only in a humid climate.", ["with a sharp, unpleasant taste", "something that exists in chocolate", "a set of fixed actions performed regularly, especially as part of a ceremony", "to take pollen from one plant, or part of a plant, to another so that new plant seeds can be produced", "a chemical that can be added to food to improve it in some way"]], [9, "4. alkaline salts — The beans were then crushed into powder, combined with alkaline salts, and sold as cheap blocks of cooking chocolate.", ["something that exists in chocolate", "a set of fixed actions performed regularly, especially as part of a ceremony", "to take pollen from one plant, or part of a plant, to another so that new plant seeds can be produced", "a chemical that can be added to food to improve it in some way", "with a sharp, unpleasant taste"]], [9, "5. bitter — Later, in 1847 the first edible chocolate was created by Fry and Sons in England. Unfortunately, its bitter taste was unpopular with consumers.", ["a set of fixed actions performed regularly, especially as part of a ceremony", "to take pollen from one plant, or part of a plant, to another so that new plant seeds can be produced", "a chemical that can be added to food to improve it in some way", "with a sharp, unpleasant taste", "something that exists in chocolate"]]]; // [exercise, question, options]
+const KEY = "u2reading";
+let S = {hl:{}, a:{}, name:""};
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY+"-state") || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY+"-state", JSON.stringify(S)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const el = (tag, parent, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; parent.appendChild(e); return e; };
+const spans = [];
+function words(parent, text) {
+  text.split(/(\s+)/).forEach(t => {
+    if (!t.trim()) return parent.appendChild(document.createTextNode(t));
+    const s = el("span", parent, "s" + (S.hl[spans.length] ? " h" : ""), t);
+    s.dataset.id = spans.length; spans.push(s);
+  });
+}
+PARAS.forEach(t => words(el("p", $("text")), t));
+
+const panes = {};
+function tab(label) {
+  const b = el("button", $("tabs"), "", label), pane = el("div", $("panes"));
+  b.type = "button"; panes[label] = pane;
+  b.onclick = () => {
+    Object.values(panes).forEach(x => x.hidden = x !== pane);
+    [...$("tabs").children].forEach(x => x.classList.toggle("on", x === b));
+    $("qs").scrollTop = 0; missing();
+  };
+  return pane;
+}
+const ex = {8: tab("Exercise 8"), 9: tab("Exercise 9")}, send = tab("Submit");
+words(el("p", ex[8]), "Choose the correct letter, A, B, C or D.");
+words(el("p", ex[9]), "Match each word with its description.");
+P.forEach((q, i) => {
+  const box = el("div", ex[q[0]], "q");
+  words(el("p", box), q[1]);
+  if (q[0] === 8) {
+    q[2].forEach(o => {
+      const row = el("div", box, "opt"), r = el("input", row);
+      r.type = "radio"; r.name = "q" + i; r.checked = S.a[i] === o; r.setAttribute("aria-label", o);
+      r.onchange = () => { S.a[i] = o; save(); };
+      words(el("span", row), o);
+    });
+  } else {
+    const sel = el("select", box);
+    sel.add(new Option("Choose…", ""));
+    q[2].forEach(o => sel.add(new Option(o, o)));
+    sel.value = S.a[i] || "";
+    sel.onchange = () => { S.a[i] = sel.value; save(); };
+  }
+});
+el("p", send, "", "Your name");
+const nameBox = el("input", send); nameBox.value = S.name; nameBox.oninput = () => { S.name = nameBox.value; save(); };
+const miss = el("p", send);
+function missing() {
+  const m = P.map((q, i) => S.a[i] ? null : "Ex " + q[0] + " Q" + parseInt(q[1])).filter(Boolean);
+  miss.textContent = m.length ? "Not answered: " + m.join(", ") : "All questions answered.";
+}
+el("p", send, "", "This opens a Google Form with your answers filled in. Answer Exercises 1–7 at the top, scroll down to check Exercises 8–9, press Submit, then View score. Come back here to check your mistakes.");
+const go = el("button", send, "go", "Submit in Google Forms"); go.type = "button";
+go.onclick = () => {
+  if (!FORM.url) return alert("The form link has not been added yet.");
+  if (!nameBox.value.trim() || P.some((q, i) => !S.a[i])) return alert("Add your name and answer every question first.");
+  const u = new URL(FORM.url);
+  u.searchParams.set("usp", "pp_url");
+  u.searchParams.set("entry." + FORM.name, nameBox.value.trim());
+  P.forEach((q, i) => u.searchParams.set("entry." + FORM.q[i], S.a[i]));
+  window.open(u.toString(), "_blank");
+};
+$("tabs").children[0].click();
+
+// highlighting: mouse can drag, touch taps (so swiping still scrolls)
+let start = null, on = true;
+const paint = end => { for (let i = Math.min(start, end); i <= Math.max(start, end); i++) { spans[i].classList.toggle("h", on); S.hl[i] = on; } };
+document.addEventListener("click", e => {
+  const s = e.target.closest(".s");
+  if (s && e.pointerType !== "mouse") { start = +s.dataset.id; on = !s.classList.contains("h"); paint(start); start = null; save(); }
+});
+document.addEventListener("pointerdown", e => {
+  const s = e.target.closest(".s");
+  if (!s || e.pointerType !== "mouse" || e.button) return;
+  e.preventDefault(); start = +s.dataset.id; on = !s.classList.contains("h"); paint(start);
+});
+document.addEventListener("pointerover", e => {
+  const s = e.target.closest(".s");
+  if (start !== null && s && s.closest("section") === spans[start].closest("section")) paint(+s.dataset.id);
+});
+document.addEventListener("pointerup", () => { if (start !== null) { start = null; save(); } });
+$("clr-hl").onclick = () => { S.hl = {}; spans.forEach(s => s.classList.remove("h")); save(); };
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => document.body.dataset.tab = b.dataset.t);
+</script>
+</body>
+</html>
